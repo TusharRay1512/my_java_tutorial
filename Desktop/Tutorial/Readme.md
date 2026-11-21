@@ -1,0 +1,514 @@
+# Backend Learning Notes with Java
+
+Welcome to my backend development repository!
+This project serves as a comprehensive collection of notes, 
+code snippets, and key concepts 
+I've learned while mastering backend engineering with Java.
+
+
+ ## 1. Basic Syntax 
+Basic syntax in Java defines the set of rules and symbols that determine
+how programs are written and interpreted by the compiler. 
+It includes the structure of classes and methods, the usage of keywords, case sensitivity,
+and the implementation of statements terminated by semicolons.
+
+ **Syntax** = language ke rules jinke according hume code likhna hota hai.
+
+int = age 25;  In-correct
+
+int age = 25; Correct
+
+Java compiler ke paas kuch strict rules hain:
+- int keyword hai
+- age identifier hai
+- = assignment operator hai
+- 25 literal hai
+- ;  statement terminator hai
+
+    
+    Compiler in sabko rules ke according analyze karta hai.
+
+
+## 2. Lifecycle of a Program
+The lifecycle of a Java program describes the sequence of stages a source file undergoes to become an executable application.
+It begins with writing code in a .java file, which is then compiled by the javac compiler into platform-independent 
+bytecode stored in a .class file. This bytecode is subsequently loaded into the Java Virtual Machine (JVM), 
+where it is verified and executed by the interpreter or the Just-In-Time (JIT) compiler to perform the intended tasks.
+
+**_.java file human-readable source code contain karti hai_.**
+Ab .java file ko Java compiler compile karta hai.
+
+Command - **javac Main.java**
+
+    Main.java
+    │
+    │ javac
+    ▼
+    Main.class
+**_.class file mein Java bytecode hota hai._** Bytecode ek intermediate instruction format hai jo JVM ke liye designed hai.
+
+Ye theoretically different operating systems par same bytecode ho sakta hai:because actual platform-specific execution JVM handle karti hai.
+
+### Yahi Java ka famous concept hai: **_Write Once, Run Anywhere_**
+
+
+                 Main.java
+                 │
+                 ▼
+              javac
+                 │
+                 ▼
+             Main.class
+              Bytecode
+                 │
+       ┌─────────┼─────────┐
+       ▼         ▼         ▼
+    Windows     Linux     macOS
+       │         │         │
+      JVM       JVM       JVM
+       │         │         │
+       ▼         ▼         ▼
+      CPU       CPU       CPU
+
+##### .class file platform-independent hoti hai, lekin JVM platform-specific hoti hai.
+
+
+
+        Developer
+           │
+           ▼
+     Write Java Code
+           │
+           │  Main.java
+           ▼
+       javac Compiler
+           │
+           ▼
+     Bytecode Generated
+           │
+           │  Main.class
+           ▼
+      Class Loader
+           │
+           ▼
+       Bytecode
+       Verification
+           │
+           ▼
+     JVM Runtime Area
+           │
+           ▼
+    ┌─────────────────────┐
+    │ Interpreter          │
+    │        +             │
+    │ JIT Compiler         │
+    └─────────────────────┘
+    │
+    ▼
+    Machine Instructions
+    │
+    ▼
+    CPU
+    │
+    ▼
+    Program Output
+
+## 3. Data Types
+
+Java mein Data Types define karte hain ki kisi variable mein kis type ka data store hoga, us data ko kitni memory chahiye, aur us par kaun-se operations perform kiye ja sakte hain.
+
+Data types in Java specify the different sizes and values that can be stored in a variable. They are categorized into two main groups: primitive types, which include basic building blocks like integers, characters, and booleans, and non-primitive types, which include objects and arrays. Every variable in Java must have a declared data type to determine the kind of data it can hold and the operations that can be performed on it.
+
+### i. Primitive data types
+### ii.Object references
+
+A variable of an object reference type is different from a variable of a primitive type. A variable of an object type is also called a reference. The variable itself does not contain the object, but contains a reference to the object. The reference points to somewhere else in memory where the whole object is stored. Via the reference stored in the variable you can access fields and methods of the referenced object. It is possible to have many different variables reference the same object. This is not possible with primitive data types
+
+The Java language contains the following primitive data types:
+
+Data type	Description
+boolean	A binary value of either true or false
+
+byte	8 bit signed value, values from -128 to 127
+
+short	16 bit signed value, values from -32.768 to 32.767
+
+char	16 bit Unicode character
+
+int	32 bit signed value, values from -2.147.483.648 to 2.147.483.647
+
+long	64 bit signed value, values from -9.223.372.036.854.
+775.808 to 9.223.372.036.854.775.808
+
+float	32 bit floating point value
+
+double	64 bit floating point value
+
+
+
+## 4. Variables and Scopes 
+
+In Java there are four types of variables:
+
+Non-static fields : 
+A non-static field is a variable that belongs to an object. Objects keep their internal state in non-static fields. Non-static fields are also called instance variables, because they belong to instances (objects) of a class. 
+
+Static fields  : A static field is a variable that belongs to a class. A static field has the same value for all objects that access it. Static fields are also called class variables. 
+
+Local variables : A local variable is a variable declared inside a method. A local variable is only accessible inside the method that declared it
+
+Parameters: A parameter is a variable that is passed to a method when the method is called. Parameters are also only accessible inside the method that declares them, although a value is assigned to them when the method is called. 
+
+#### Scopes : The scope of a variable determines where in your code you can access and use that variable. Understanding scope is crucial to avoid naming conflicts and ensure data is accessed correctly within different parts of your program.
+
+
+## 5. TypeCasting
+
+Type casting is the process of converting a variable from one data type to another. This is often necessary when you need to perform operations between variables of different types, or when you need to store a value of one type in a variable of another type. In Java, type casting can be either implicit (automatic) or explicit (requiring a cast operator).
+
+1. Widening Type Casting: In Widening Type Casting, Java automatically converts one data type to another data type.Widening type casting is the process of converting a lower data type to a higher data type. It is also referred to as implicit conversion or casting down. This process is performed automatically and is safe, as there is no risk of data loss. This kind of type conversion and casting in Java happens when:
+
+    The target type is greater than the source type.
+
+    The two data types are compatible.
+
+2. Narrowing Type Casting :
+Narrowing type casting is the process of reducing a larger data type to a smaller one. Other names for this are casting up or explicit type casting in Java. It does not happen on its own. If we do not do this explicitly, we will get a compile-time error. The narrowing type casting is unsafe because data loss might occur due to the smaller range of allowed values of the lower data type. A cast operator helps in explicit casting.
+
+
+## 6. Strings and Methods
+
+Strings are sequences of characters, like words or sentences, used to represent text in programming. Methods are actions you can perform on these strings, such as finding their length, changing their case (uppercase or lowercase), or extracting parts of them. These methods allow you to manipulate and work with text data effectively.
+
+
+
+## 7. Varargs 
+
+Varargs ka full form hai Variable Arguments. Iska matlab hai ki ek method ko tum zero, one, ya multiple arguments pass kar sakte ho, bina har argument ke liye alag parameter declare kiye.
+
+
+## 8. Arrays 
+
+A Java Array is a collection of variables of the same type. For instance, an array of int is a collection of variables of the type int. The variables in the array are ordered and each have an index.
+Once an array has been created its size cannot be resized. In some programming languages (e.g. JavaScript) arrays can change their size after creation, but in Java an array cannot change its size once it is created.
+intArray = new int[10];
+
+This example creates an array of type int with space for 10 int variables inside.
+
+String[] stringArray = new String[10];
+
+Java allows you to create an array of references to any type of object (to instances of any class).
+
+#### Java Array Literals
+
+int[]   ints2 = { 1,2,3,4,5,6,7,8,9,10 }; 
+
+ String[] strings = {"one", "two", "three"};
+
+## OOPS
+
+#### Classes And Objects :
+
+Classes are blueprints for creating objects, which are instances of those classes. A class defines the characteristics (attributes) and behaviors (methods) that objects of that class will possess. Think of a class as a template and an object as a specific instance created from that template.
+
+#### Attributes and Methods :
+
+Attributes are variables that hold data about an object, defining its state or characteristics. Methods are functions that define the behavior of an object, allowing it to perform actions or operations. Together, attributes and methods encapsulate the data and behavior of an object within a class.
+
+#### Static keyword
+When you declare a variable or a method as static, it belongs to the class, rather than a specific instance.This means that only one instance of a static member exists, even if you create multiple objects of the class, or if you don’t create any. It will be shared by all objects.
+
+The static keyword can be used with variables, methods, code blocks and nested classes.
+
+##### Static Variables
+
+public class MyClass {
+    public static void main(String[] args){
+        Counter c1 = new Counter();
+        Counter c2 = new Counter();
+        System.out.println(Counter.COUNT);
+    }
+}
+
+public class Counter {
+    public static int COUNT =0;
+    Counter(){
+        COUNT++;
+    }
+}
+
+
+##### Static Methods
+
+A static method belongs to the class rather than instances. Thus, it can be called without creating instance of class. It is used for altering static contents of the class. There are some restrictions of static methods :
+
+Static method can not use non-static members (variables or functions) of the class.
+
+
+Static method can not use this or super keywords.
+
+
+public class Counter {
+  public static int COUNT = 0;
+  Counter() {
+    COUNT++;
+  }
+
+  public static void increment(){
+    COUNT++;
+  }
+}
+
+public class MyClass {
+  public static void main(String[] args) {
+    Counter.increment();
+    Counter.increment();
+    System.out.println(Counter.COUNT);
+  }
+}
+// Outputs "2"
+
+##### Static Blocks
+
+Static code blocks are used to initialise static variables. These blocks are executed immediately after declaration of static variables.
+
+public class Saturn {
+  public static final int MOON_COUNT;
+
+  static {
+    MOON_COUNT = 62;
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    System.out.println(Saturn.MOON_COUNT);
+  }
+}
+// Outputs "62"
+
+
+## Final Keyword
+
+The final keyword in Java is a non-access modifier used to apply restrictions on a variable, method, or class. When applied to a variable, it makes the variable's value constant after initialization. When applied to a method, it prevents the method from being overridden in a subclass. When applied to a class, it prevents the class from being subclassed (inherited).
+
+## Nested Classes
+
+Nested classes are classes defined inside another class. The class that contains the inner class is known as the outer class. Nested classes can access members of the outer class, even if they are declared private. They are a way to logically group classes that are only used in one place, increasing encapsulation and maintainability.
+
+In Java nested classes are considered members of their enclosing class. Thus, a nested class can be declared public, package (no access modifier), protected and private
+
+
+The different Java nested class types are:
+
+#### Static nested classes
+
+Static nested classes are declared in Java like this:
+
+public class Outer {
+
+  public static class Nested {
+
+  }
+
+}
+Outer.Nested instance = new Outer.Nested();
+In Java a static nested class is essentially a normal class that has just been nested inside another class. Being static, a static nested class can only access instance variables of the enclosing class via a reference to an instance of the enclosing class.
+
+
+#### Non-static nested classes (Inner Classes)
+
+Non-static nested classes in Java are also called inner classes. Inner classes are associated with an instance of the enclosing class. Thus, you must first create an instance of the enclosing class to create an instance of an inner class. 
+
+public class Outer {
+
+  public class Inner {
+  }
+
+}
+
+Outer outer = new Outer();
+Outer.Inner inner = outer.new Inner();
+
+
+##### Inner Class Shadowing
+
+public class Outer {
+
+    private String text = "I am Outer private!";
+
+    public class Inner {
+
+        private String text = "I am Inner private";
+
+        public void printText() {
+            System.out.println(text);
+        }
+    }
+}
+
+Java makes it possible though, for the Inner class to refer to the text field of the Outer class. To do so it has to prefix the text field reference with Outer.this. (the outer class name + .this. + field name) like this:
+
+public class Outer {
+
+    private String text = "I am Outer private!";
+
+    public class Inner {
+
+        private String text = "I am Inner private";
+
+        public void printText() {
+            System.out.println(text);
+            System.out.println(Outer.this.text);
+        }
+    }
+}
+
+
+#### Local classes
+
+
+Local classes in Java are like inner classes (non-static nested classes) that are defined inside a method or scope block ({ ... }) inside a method.
+
+class Outer {
+
+    public void printText() {
+
+        class Local {
+
+        }
+
+        Local local = new Local();
+    }
+
+}
+
+
+
+#### Anonymous classes
+
+Anonymous classes in Java are nested classes without a class name. They are typically declared as either subclasses of an existing class, or as implementations of some interface.
+
+
+public class SuperClass {
+
+  public void doIt() {
+    System.out.println("SuperClass doIt()");
+  }
+
+}
+
+SuperClass instance = new SuperClass() {
+
+    public void doIt() {
+        System.out.println("Anonymous class doIt()");
+    }
+};
+
+instance.doIt();
+
+Running this Java code would result in Anonymous class doIt() being printed to System.out. The anonymous class subclasses (extends) SuperClass and overrides the doIt() method.
+
+
+
+## Packages
+
+Packages are a mechanism for organizing related classes, interfaces, and sub-packages into a hierarchical namespace. They act like folders in a file system, allowing developers to group functional components together to improve code maintainability and avoid naming conflicts. By grouping related types, packages also provide a way to control access levels, as classes within the same package can have specialized visibility to each other.
+
+
+## Object Lifecycle
+
+The object lifecycle refers to the series of stages an object goes through from its creation (allocation of memory) to its destruction (reclaiming of memory). These stages typically include object creation, initialization, usage, and eventual garbage collection when the object is no longer needed. Understanding this lifecycle is crucial for efficient memory management and preventing resource leaks.
+
+
+## Method Chaining
+
+Method chaining is a programming technique where multiple method calls are made sequentially on the same object, one after another, in a single statement. Each method in the chain returns an object, allowing the next method to be called on that returned object. This approach enhances code readability and conciseness by reducing the need for temporary variables and intermediate steps.
+
+
+#### 1. Without Method Chaining
+
+
+    class Student {
+        String name;
+        int age;
+
+        void setName(String name) {
+            this.name = name;
+        }
+
+        void setAge(int age) {
+            this.age = age;
+        }
+
+        void display() {
+             System.out.println(name + " " + age);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+
+        Student s = new Student();
+
+        s.setName("Tushar");
+        s.setAge(22);
+        s.display();
+        }
+    }
+
+
+#### 2. With Method Chaining
+
+    class Student {
+        String name;
+        int age;
+
+        Student setName(String name) {
+            this.name = name;
+            return this;
+        }
+
+        Student setAge(int age) {
+            this.age = age;
+            return this;
+        }
+
+        Student display() {
+            System.out.println(name + " " + age);
+            return this;
+        }
+    }
+
+
+
+    public class Main {
+        public static void main(String[] args) {
+
+        Student s = new Student();
+
+        s.setName("Tushar")
+         .setAge(22)
+         .display();
+        }
+    }
+
+
+## Enums
+
+Enums, short for enumerations, are a special data type in Java that represent a group of named constants. They allow you to define a type that can only take on a specific set of predefined values. This makes your code more readable and less prone to errors by restricting the possible values a variable can hold.
+
+A Java enum type is a special kind of Java class
+
+An enum can contain constants, methods etc. Java enums were added in Java 5.
+
+    public enum Level {
+        HIGH,
+        MEDIUM,
+        LOW
+    }
+
+## Record
+
+A record is a special type of class in Java that is designed to hold immutable data. It automatically generates methods like equals(), hashCode(), and toString() based on the components declared in its header, reducing boilerplate code. Records are useful for creating data transfer objects (DTOs) or simple data aggregates where the primary purpose is to store and access data.
+

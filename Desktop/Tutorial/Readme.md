@@ -512,3 +512,250 @@ An enum can contain constants, methods etc. Java enums were added in Java 5.
 
 A record is a special type of class in Java that is designed to hold immutable data. It automatically generates methods like equals(), hashCode(), and toString() based on the components declared in its header, reducing boilerplate code. Records are useful for creating data transfer objects (DTOs) or simple data aggregates where the primary purpose is to store and access data.
 
+
+## Initializer Block
+
+Java में Initializer Block एक ऐसा block होता है जिसमें हम object या class के initialize होने से पहले कुछ code लिखते हैं, जो automatically execute होता है
+
+मान लो तुमने एक Java class बनाई और उसमें कुछ variables हैं। जब भी तुम उसका object बनाते हो, तो तुम चाहते हो कि constructor execute होने से पहले कुछ common initialization का काम हो जाए।
+
+
+Java में दो प्रकार के Initializer Blocks होते हैं:
+
+
+
+#### 1. Instance Initializer Block
+
+इसमें हम केवल { } का इस्तेमाल करते हैं। इसके अंदर लिखा code हर बार नया object बनने पर execute होता है।
+
+
+    class Student {
+
+        int age;
+
+        // Instance Initializer Block
+        {
+            age = 20;
+            System.out.println("Initializer Block Executed");
+        }
+
+        // Constructor
+        Student() {
+            System.out.println("Constructor Executed");
+        }
+
+        public static void main(String[] args) {
+
+            Student s1 = new Student();
+
+            System.out.println("Age: " + s1.age);
+
+            System.out.println("----------");
+
+            Student s2 = new Student();
+        }
+    }
+
+    Output:
+
+    Initializer Block Executed
+    Constructor Executed
+    Age: 20
+    ----------
+    Initializer Block Executed
+    Constructor Executed
+
+
+#### 2. Static Initializer Block
+
+Static initializer block को static keyword के साथ लिखा जाता है।
+
+इसकी खासियत है कि यह केवल एक बार execute होता है, जब JVM उस class को initialize करती है।
+
+
+
+    class Database {
+
+    static String databaseName;
+
+    // Static Initializer Block
+    static {
+        databaseName = "MySQL";
+        System.out.println("Static Block Executed");
+    }
+
+    Database() {
+        System.out.println("Constructor Executed");
+    }
+
+    public static void main(String[] args) {
+
+        Database d1 = new Database();
+
+        Database d2 = new Database();
+
+        System.out.println(databaseName);
+    }
+    }
+
+    Output:
+
+    Static Block Executed
+    Constructor Executed
+    Constructor Executed
+    MySQL
+
+
+
+##  Constructor Chaining
+
+जब एक constructor दूसरे constructor को call करता है, तो उसे Constructor Chaining कहते हैं।
+
+
+Java में इसके लिए दो keywords होते हैं:
+- this() → Same class के दूसरे constructor को call करता है।
+- super() → Parent class के constructor को call करता है।
+
+
+#### 2. this() keyword
+
+
+    class Student {
+
+    Student() {
+        System.out.println("Default Constructor");
+    }
+
+    Student(int age) {
+        this(); // Calls default constructor
+        System.out.println("Parameterized Constructor");
+    }
+
+        public static void main(String[] args) {
+            Student s1 = new Student(22);
+        }
+    }
+
+    Output:
+
+    Default Constructor
+    Parameterized Constructor
+
+
+#### 3. super() keyword
+
+अब मान लो तुम्हारी दो classes हैं:
+- Parent class: Animal
+- Child class: Dog
+
+
+class Animal {
+
+    Animal() {
+        System.out.println("Animal Constructor");
+    }
+    }
+
+    class Dog extends Animal {
+
+    Dog() {
+        super();
+        System.out.println("Dog Constructor");
+    }
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+    }
+    }
+
+    Output:
+    Animal Constructor
+    Dog Constructor
+
+
+क्योंकि जब Child class का object बनता है, तो सबसे पहले Parent class का constructor execute होना जरूरी है।
+
+
+
+## Pass by Value / Pass by Reference
+
+Pass by value and pass by reference are two different ways of passing arguments to a function or method. In pass by value, a copy of the variable's value is passed to the function, so any changes made to the parameter inside the function do not affect the original variable. In pass by reference, a direct reference to the variable is passed, meaning that changes made to the parameter inside the function will directly affect the original variable.
+
+
+Java is always Pass by Value. Java में Pass by Reference नहीं होता।
+
+
+### 1. Pass by Value क्या होता है?
+
+इसमें method को original variable की value की एक copy मिलती है।
+
+इसलिए method के अंदर parameter की value change करने पर original variable change नहीं होता।
+
+
+
+    class Test {
+
+    static void change(int x) {
+        x = 100;
+        System.out.println("Inside method: " + x);
+    }
+
+    public static void main(String[] args) {
+
+        int a = 10;
+
+        change(a);
+
+        System.out.println("Outside method: " + a);
+    }
+    }
+
+    Output:
+    Inside method: 100
+    Outside method: 10
+
+
+Internally क्या हुआ?
+जब हमने change(a) call किया:
+1. a की value 10 थी।
+2. Java ने उसकी copy x में रख दी।
+3. x = 100 करने से केवल copy change हुई।
+4. Original variable a अभी भी 10 है।
+
+
+### 2. Pass by Reference क्या होता है?
+
+
+Pass by Reference का मतलब है कि method को variable का direct reference दिया जाता है।
+
+इसमें method के अंदर variable को change करने पर original variable भी change हो सकता है।
+
+यह concept C++ में pointers और references के माध्यम से समझ सकते हो।
+
+
+    #include <iostream>
+    using namespace std;
+
+    void change(int &x) {
+        x = 100;
+    }
+
+        int main() {
+        int a = 10;
+
+        change(a);
+
+        cout << a; // 100
+    }
+
+यहाँ int &x reference parameter है। इसलिए original variable a change हो गया।
+
+लेकिन ध्यान दो: Java में इस तरह का reference parameter नहीं होता।
+
+
+
+## Inheritance
+
+Inheritance is a fundamental concept in object-oriented programming where a new class (called a subclass or derived class) acquires properties and behaviors from an existing class (called a superclass or base class). This allows for code reuse and the creation of hierarchical relationships between classes, promoting a more organized and maintainable codebase. The subclass can extend the superclass by adding new attributes and methods or overriding existing ones.
+

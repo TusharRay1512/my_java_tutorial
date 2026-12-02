@@ -759,3 +759,408 @@ Pass by Reference का मतलब है कि method को variable क�
 
 Inheritance is a fundamental concept in object-oriented programming where a new class (called a subclass or derived class) acquires properties and behaviors from an existing class (called a superclass or base class). This allows for code reuse and the creation of hierarchical relationships between classes, promoting a more organized and maintainable codebase. The subclass can extend the superclass by adding new attributes and methods or overriding existing ones.
 
+Inheritance का मतलब है कि एक class दूसरी class के properties (variables) और behaviours (methods) को acquire कर सकती है।
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Spring Security 
+
+Spring Security is a powerful and customizable authentication and access-control framework for Java applications, particularly those built with Spring.It provides a comprehensive range of security services, including authentication, authorization, and protection against common attacks like CSRF (Cross-Site Request Forgery).
+
+
+
+### Core Concepts of Spring Security
+
+
+#### 1. Authentication:
+
+The process of verifying the identity of a user or system. In Spring Security, this involves validating credentials such as a username and password.The user submits credentials, which are authenticated by the system. If valid, the user is granted an Authentication object stored in the "SecurityContext"
+
+#### 2. Authorization:
+
+The process of determining whether a user has permission to perform a certain action or access a resource.Once authenticated, Spring Security checks if the user has the required roles or authorities to access specific resources or perform certain actions.
+
+
+#### 3. SecurityContext:
+
+A container that holds the security information of the current user, including their Authentication object. The SecurityContext is stored in a "ThreadLocal" and is available throughout the processing of the user’s request.
+
+##### "A thread is a lightweight unit of execution within a process that allows multiple tasks to run concurrently."
+
+1. Real-life example
+
+    Maan lo tum ek restaurant mein kaam kar rahe ho:
+- Worker 1 → Customer ka order leta hai.
+- Worker 2 → Food prepare karta hai.
+- Worker 3 → Payment handle karta hai.
+Teeno apna-apna kaam simultaneously kar rahe hain.
+
+Programming mein in workers ko Threads samajh sakte ho.
+
+
+##### ThreadLocal Java ka ek class hai jo har thread ke liye alag-alag variable value maintain karta hai.
+
+"ThreadLocal is a Java class that provides thread-specific variables. Each thread gets its own independent copy of the variable, so changes made by one thread do not affect other threads."
+
+Spring Boot mein thread pools use hote hain, isliye kaam complete hone ke baad remove() karna zaroori hai. Otherwise ek request ka data reused thread mein next request tak reh sakta hai.
+
+    public class ThreadLocalExample {
+
+    // Create ThreadLocal variable
+    private static ThreadLocal<String> user =
+            new ThreadLocal<>();
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+            user.set("User A");
+
+            System.out.println(
+                Thread.currentThread().getName()
+                + " : " + user.get()
+            );
+        });
+
+        Thread t2 = new Thread(() -> {
+            user.set("User B");
+
+            System.out.println(
+                Thread.currentThread().getName()
+                + " : " + user.get()
+            );
+        });
+
+        t1.start();
+        t2.start();
+    }
+    }
+
+    Output:
+
+    Thread-0 : User A
+    
+    Thread-1 : User B
+
+
+
+
+
+
+
+#### 4. Filter Chain:
+
+ A series of filters that process incoming HTTP requests and outgoing responses to apply security logic.The filter chain intercepts every request, applying filters such as AuthenticationFilter, AuthorizationFilter, and others to ensure security requirements are met.
+
+
+#### 5. WebSecurityConfigurerAdapter:   --(Depricated)
+
+A base class that provides a convenient way to configure Spring Security for your application. By extending WebSecurityConfigurerAdapter, you can override methods to customize security settings such as authentication, authorization, and HTTP security.
+
+#### 6.
+
+

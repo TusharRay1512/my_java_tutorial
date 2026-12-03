@@ -783,65 +783,250 @@ Inheritance का मतलब है कि एक class दूसरी class
 
 
 
+## Collections
+
+### Array vs ArrayList
+
+Arrays and ArrayLists are both ways to store collections of elements in Java. An array is a fixed-size, ordered sequence of elements of the same data type. Once you declare its size, you cannot change it. An ArrayList, on the other hand, is a dynamic, resizable array implementation. It can grow or shrink as needed, allowing you to add or remove elements without worrying about the initial size.
+An ArrayList is a resizable collection provided by the Java Collections Framework. Its size can grow or shrink dynamically when we add or remove elements.
+
+ArrayList provides built-in methods like add(), remove(), get() and set(), which make data manipulation easier.
+
+
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+
+        ArrayList<Integer> numbers = new ArrayList<>();
+
+            numbers.add(10);
+            numbers.add(20);
+            numbers.add(30);
+            numbers.add(40);
+
+            System.out.println(numbers.get(0));
+            System.out.println(numbers.size());
+        }
+    }
+
+### Set 
+
+Java Set is a collection of elements (Or objects) that contains no duplicate elements. Java Set is an interface that extends Collection interface. Unlike List, Java Set is NOT an ordered collection, it’s elements does NOT have a particular order. Java Set does NOT provide a control over the position where you can insert an element. You cannot access elements by their index and also search elements in the list.
+
+Unlike List, Set DOES NOT allow you to add duplicate elements.
+
+Java Set interface extends Collection interface. Collection interface extends Iterable interface. Some of the frequently used Set implementation classes are HashSet, LinkedHashSet, TreeSet, CopyOnWriteArraySet and ConcurrentSkipListSet. AbstractSet provides a skeletal implementation of the Set interface to reduce the effort in implementing Set.
+
+    import java.util.*;
+
+    public class ArrayToSet {
+        public static void main(String[] args) {
+
+        String[] vowels = {"a","e","i","o","u"};
+
+        Set<String> vowelsSet = new HashSet<>(Arrays.asList(vowels));
+        System.out.println(vowelsSet);
+
+        /**
+            * Unlike List, Set is NOt backed by array, 
+            * so we can do structural modification without any issues.
+        */
+        vowelsSet.remove("e");
+        System.out.println(vowelsSet);
+        vowelsSet.clear();
+        System.out.println(vowelsSet);
+        }
+    }
+
+
+### Map
+
+A Map is a data structure that stores data in key-value pairs. Each key is unique, and it maps to a specific value. Think of it like a dictionary where you use a word (the key) to look up its definition (the value). Maps allow you to efficiently retrieve, add, or remove values based on their associated keys.
+
+    Map mapA = new HashMap();
+
+    Map mapB = new TreeMap();
+
+
+from Java 5, Java Generics makes it possible to limit the types of object you can use for both keys and values in a Map. Here is an example:
+
+    Map<String, MyObject> map = new HashMap<String, MyObject>();
+
+Only Java objects can be used as keys and values in a Java Map. In case you pass primitive values (e.g. int, double etc.) to a Map as key or value, the primitive values will be auto-boxed before being passed as parameters.
+
+A given key can only occur in a Java Map one time. That means, that only a single key + value pair for each key can exist in the Map at the same time. In other words, for the key "key1" only one value can be stored in the same Map instance.
+If you call put() more than once with the same key, the latest value passed to put() for that key will overwrite what is already stored in the Map for that key.
+
+You can use the value null as a key in a Java Map
+
+    Map map = new HashMap();
+
+    map.put(null, "value for null key");
+
+    Map<String, String> map = new HashMap<>();
+
+    String value = map.get(null);
+
+The value of a key + value pair stored in a Map is allowed to be null - so this is valid:
+
+    map.put("D", null);
+
+Just keep in mind that you will get a null out when you call get() later with that key - so this will return null:
+
+    Object value = map.get("D");
+
+
+he Java Map interface has a special method for checking if a Map is empty. This method is called isEmpty() and it returns either true or false.
+
+
+### Queue
+
+The Java Queue interface, java.util.Queue represents a data structure designed to have elements inserted at the end of the queue, and elements removed from the beginning of the queue. This is similar to how a queue in a supermarket works.
+
+Since Queue is an interface you need to instantiate a concrete implementation of the interface in order to use it.
+
+The following Queue implementations in the Java Collections API:
+
+    java.util.LinkedList
+
+    java.util.PriorityQueue
+
+
+LinkedList is a pretty standard queue implementation. Elements in the queue are stored internally in a standard linked list data structure. This makes it fast to insert elements at the end (tail) of the list, and remove elements from the beginning (head) of the list.
+
+PriorityQueue stores its elements internally according to their natural order (if they implement Comparable), or according to a Comparator passed to the PriorityQueue.
+
+    Queue queueA = new LinkedList();
+
+    Queue queueB = new PriorityQueue();
+
+
+### Dequeue
+
+The Java Deque interface, java.util.Deque, represents a double ended queue, meaning a queue where you can add and remove elements to and from both ends of the queue.
+
+Because you can enqueue and dequeue from both ends of a Java Deque, you can use a Deque as both a queue and a stack.
+The Java Deque interface extends the Java Queue interface
+
+
+### Stack 
+
+A stack is a fundamental data structure that follows the Last-In, First-Out (LIFO) principle.The Java Stack class actually implements the Java List interface, but you rarely use a Stack as a List - except perhaps if you need to inspect all elements currently stored on the stack.
+
+We can obtain the size of a Java Stack, meaning the number of elements currently stored on the Stack, via the Stack size() method.
+
+    int size = stack.size();
+
+    Stack<String> stack = new Stack<String>();
+
+    stack.push("123");
+    stack.push("456");
+    stack.push("789");
+
+    Iterator iterator = stack.iterator();
+    while(iterator.hasNext()){
+        Object value = iterator.next();
+    }
+
+
+### Iterator
+
+An Iterator in Java is an interface in the java.util package that allows us to traverse elements of a collection one by one without exposing its internal implementation.
+
+It provides three main methods:
+- hasNext() – checks whether another element is available.
+- next() – returns the next element.
+- remove() – removes the last element returned by the iterator (optional operation).
 
 
 
 
+    import java.util.*;
+
+    public class Main {
+        public static void main(String[] args) {
+
+            List<String> names = new ArrayList<>();
+
+            names.add("Tushar");
+            names.add("Rahul");
+            names.add("Amit");
+
+            Iterator<String> iterator = names.iterator();
+
+            while (iterator.hasNext()) {
+                String name = iterator.next();
+                System.out.println(name);
+            }
+        }
+    }
+
+
+### Java Generics
+
+Generics in Java allow us to write classes, interfaces, and methods that can work with different data types while providing compile-time type safety.Instead of writing separate classes or methods for different data types, we can use a type parameter such as T.
+
+
+Generics help us:
+- Achieve code reusability.
+- Provide compile-time type safety.
+- Reduce explicit type casting.
+- Avoid many runtime ClassCastException errors.
+
+
+    ArrayList list = new ArrayList();
+
+    list.add("Java");
+    list.add(100);
+    list.add(10.5);
+
+    String name = (String) list.get(1);
+
+This compiles, but at runtime it throws ClassCastException because the element at index 1 is an Integer, not a String.
+
+A generic class uses a type parameter to work with different data types.
 
 
 
+    class Box<T> {
+
+        private T value;
+
+        public void setValue(T value) {
+            this.value = value;
+        }
+
+        public T getValue() {
+            return value;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+
+            Box<String> stringBox = new Box<>();
+            stringBox.setValue("Java");
+
+            Box<Integer> intBox = new Box<>();
+            intBox.setValue(100);
+
+            System.out.println(stringBox.getValue());
+            System.out.println(intBox.getValue());
+        }
+    }
+
+    Java
+    100
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+These are naming conventions, not mandatory keywords.
+Parameter	Meaning
+T	Type
+E	Element
+K	Key
+V	Value
+N	Number
 
 
 

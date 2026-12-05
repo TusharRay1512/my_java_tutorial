@@ -1243,6 +1243,29 @@ N	Number
 
 
 
+## Serialization and DeSerialization
+
+In Java, Deserialization is the process of converting data from a stored or transferred format (such as JSON or XML) back into a Java object.
+
+In simple words:
+- Serialization: Java Object → JSON / Byte Stream
+- Deserialization: JSON / Byte Stream → Java Object
+
+Suppose you have this JSON data in your user.json file:
+
+    {
+    "user_id": "abcdef",
+    "name": "Loverneet Singh",
+    "hashed_password": "12345"
+    }
+
+You want to convert this JSON data into a Java User object.That's called Deserialization.
+
+Jackson is a popular Java library used to convert JSON into Java objects and vice versa.
+
+
+
+
 
 
 
@@ -1349,3 +1372,23 @@ A base class that provides a convenient way to configure Spring Security for you
 #### 6.
 
 
+
+
+
+
+## Networking related concept 
+
+
+1. Socket असल में क्या है?
+
+सॉकेट कोई हार्डवेयर या तार नहीं है, बल्कि यह ऑपरेटिंग सिस्टम (OS) द्वारा दिया गया एक सॉफ्टवेयर इंटरफ़ेस (API/Endpoint) है। यह दो चीज़ों से मिलकर बनता है:
+
+
+    Socket = IP Address + Port Number
+
+    • IP Address: यह बताता है कि दुनिया में कौन सा कंप्यूटर है (जैसे आपकी बिल्डिंग का पता)।
+
+    • Port Number: यह बताता है कि उस कंप्यूटर के अंदर कौन सा ऐप या प्रोग्राम डेटा माँग रहा है (जैसे बिल्डिंग का फ्लैट नंबर)।
+
+    
+जब आपका ब्राउज़र (Chrome) और YouTube का सर्वर आपस में बात करते हैं, तो असल में दोनों तरफ़ के OS में बने दो सॉकेट एक वर्चुअल पाइप (Pipe) से जुड़ जाते हैं—एक तरफ़ से डेटा डाला जाता है और दूसरी तरफ़ निकलता है।

@@ -207,15 +207,15 @@ int[]   ints2 = { 1,2,3,4,5,6,7,8,9,10 };
 
 ## OOPS
 
-#### Classes And Objects :
+### Classes And Objects :
 
 Classes are blueprints for creating objects, which are instances of those classes. A class defines the characteristics (attributes) and behaviors (methods) that objects of that class will possess. Think of a class as a template and an object as a specific instance created from that template.
 
-#### Attributes and Methods :
+### Attributes and Methods :
 
 Attributes are variables that hold data about an object, defining its state or characteristics. Methods are functions that define the behavior of an object, allowing it to perform actions or operations. Together, attributes and methods encapsulate the data and behavior of an object within a class.
 
-#### Static keyword
+### Static keyword
 When you declare a variable or a method as static, it belongs to the class, rather than a specific instance.This means that only one instance of a static member exists, even if you create multiple objects of the class, or if you don’t create any. It will be shared by all objects.
 
 The static keyword can be used with variables, methods, code blocks and nested classes.
@@ -288,11 +288,11 @@ public class Main {
 // Outputs "62"
 
 
-## Final Keyword
+### Final Keyword
 
 The final keyword in Java is a non-access modifier used to apply restrictions on a variable, method, or class. When applied to a variable, it makes the variable's value constant after initialization. When applied to a method, it prevents the method from being overridden in a subclass. When applied to a class, it prevents the class from being subclassed (inherited).
 
-## Nested Classes
+### Nested Classes
 
 Nested classes are classes defined inside another class. The class that contains the inner class is known as the outer class. Nested classes can access members of the outer class, even if they are declared private. They are a way to logically group classes that are only used in one place, increasing encapsulation and maintainability.
 
@@ -411,17 +411,17 @@ Running this Java code would result in Anonymous class doIt() being printed to S
 
 
 
-## Packages
+### Packages
 
 Packages are a mechanism for organizing related classes, interfaces, and sub-packages into a hierarchical namespace. They act like folders in a file system, allowing developers to group functional components together to improve code maintainability and avoid naming conflicts. By grouping related types, packages also provide a way to control access levels, as classes within the same package can have specialized visibility to each other.
 
 
-## Object Lifecycle
+### Object Lifecycle
 
 The object lifecycle refers to the series of stages an object goes through from its creation (allocation of memory) to its destruction (reclaiming of memory). These stages typically include object creation, initialization, usage, and eventual garbage collection when the object is no longer needed. Understanding this lifecycle is crucial for efficient memory management and preventing resource leaks.
 
 
-## Method Chaining
+### Method Chaining
 
 Method chaining is a programming technique where multiple method calls are made sequentially on the same object, one after another, in a single statement. Each method in the chain returns an object, allowing the next method to be called on that returned object. This approach enhances code readability and conciseness by reducing the need for temporary variables and intermediate steps.
 
@@ -494,7 +494,7 @@ Method chaining is a programming technique where multiple method calls are made 
     }
 
 
-## Enums
+### Enums
 
 Enums, short for enumerations, are a special data type in Java that represent a group of named constants. They allow you to define a type that can only take on a specific set of predefined values. This makes your code more readable and less prone to errors by restricting the possible values a variable can hold.
 
@@ -508,12 +508,12 @@ An enum can contain constants, methods etc. Java enums were added in Java 5.
         LOW
     }
 
-## Record
+### Record
 
 A record is a special type of class in Java that is designed to hold immutable data. It automatically generates methods like equals(), hashCode(), and toString() based on the components declared in its header, reducing boilerplate code. Records are useful for creating data transfer objects (DTOs) or simple data aggregates where the primary purpose is to store and access data.
 
 
-## Initializer Block
+### Initializer Block
 
 Java में Initializer Block एक ऐसा block होता है जिसमें हम object या class के initialize होने से पहले कुछ code लिखते हैं, जो automatically execute होता है
 
@@ -607,7 +607,7 @@ Static initializer block को static keyword के साथ लिखा ज
 
 
 
-##  Constructor Chaining
+###  Constructor Chaining
 
 जब एक constructor दूसरे constructor को call करता है, तो उसे Constructor Chaining कहते हैं।
 
@@ -763,10 +763,43 @@ Inheritance का मतलब है कि एक class दूसरी class
 
 
 
+### Abstraction
 
 
+The abstract keyword in Java is used to declare a class or a method that cannot be instantiated directly or must be implemented by subclasses, respectively. It is a key part of Java's abstraction mechanism, allowing developers to define abstract classes and methods that provide a blueprint for other classes.
+
+A Java abstract class is a class which cannot be instantiated, meaning you cannot create new instances of an abstract class.The purpose of an abstract class is to function as a base for subclasses. 
+
+    public abstract class MyAbstractClass {
+
+    }
+
+That is all there is to declaring an abstract class in Java. Now you cannot create instances of MyAbstractClass.
+
+An abstract class can have abstract methods. You declare a method abstract by adding the abstract keyword in front of the method declaration.
+
+    public abstract class MyAbstractClass {
+
+        public abstract void abstractMethod();
+    }
+
+An abstract method has no implementation. It just has a method signature.
+
+If a class has an abstract method, the whole class must be declared abstract. Not all methods in an abstract class have to be abstract methods. An abstract class can have a mixture of abstract and non-abstract methods
+
+Subclasses of an abstract class must implement (override) all abstract methods of its abstract superclass.
+
+    public class MySubClass extends MyAbstractClass {
+
+        public void abstractMethod() {
+            System.out.println("My method implementation");
+        }
+    }
+
+The only time a subclass of an abstract class is not forced to implement all abstract methods of its superclass, is if the subclass is also an abstract class.
 
 
+### Java Interfaces vs. Abstract Classes
 
 
 

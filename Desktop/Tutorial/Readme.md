@@ -288,11 +288,11 @@ public class Main {
 // Outputs "62"
 
 
-## Final Keyword
+### Final Keyword
 
 The final keyword in Java is a non-access modifier used to apply restrictions on a variable, method, or class. When applied to a variable, it makes the variable's value constant after initialization. When applied to a method, it prevents the method from being overridden in a subclass. When applied to a class, it prevents the class from being subclassed (inherited).
 
-## Nested Classes
+### Nested Classes
 
 Nested classes are classes defined inside another class. The class that contains the inner class is known as the outer class. Nested classes can access members of the outer class, even if they are declared private. They are a way to logically group classes that are only used in one place, increasing encapsulation and maintainability.
 
@@ -411,17 +411,17 @@ Running this Java code would result in Anonymous class doIt() being printed to S
 
 
 
-## Packages
+### Packages
 
 Packages are a mechanism for organizing related classes, interfaces, and sub-packages into a hierarchical namespace. They act like folders in a file system, allowing developers to group functional components together to improve code maintainability and avoid naming conflicts. By grouping related types, packages also provide a way to control access levels, as classes within the same package can have specialized visibility to each other.
 
 
-## Object Lifecycle
+### Object Lifecycle
 
 The object lifecycle refers to the series of stages an object goes through from its creation (allocation of memory) to its destruction (reclaiming of memory). These stages typically include object creation, initialization, usage, and eventual garbage collection when the object is no longer needed. Understanding this lifecycle is crucial for efficient memory management and preventing resource leaks.
 
 
-## Method Chaining
+### Method Chaining
 
 Method chaining is a programming technique where multiple method calls are made sequentially on the same object, one after another, in a single statement. Each method in the chain returns an object, allowing the next method to be called on that returned object. This approach enhances code readability and conciseness by reducing the need for temporary variables and intermediate steps.
 
@@ -494,7 +494,7 @@ Method chaining is a programming technique where multiple method calls are made 
     }
 
 
-## Enums
+### Enums
 
 Enums, short for enumerations, are a special data type in Java that represent a group of named constants. They allow you to define a type that can only take on a specific set of predefined values. This makes your code more readable and less prone to errors by restricting the possible values a variable can hold.
 
@@ -508,12 +508,12 @@ An enum can contain constants, methods etc. Java enums were added in Java 5.
         LOW
     }
 
-## Record
+### Record
 
 A record is a special type of class in Java that is designed to hold immutable data. It automatically generates methods like equals(), hashCode(), and toString() based on the components declared in its header, reducing boilerplate code. Records are useful for creating data transfer objects (DTOs) or simple data aggregates where the primary purpose is to store and access data.
 
 
-## Initializer Block
+### Initializer Block
 
 Java में Initializer Block एक ऐसा block होता है जिसमें हम object या class के initialize होने से पहले कुछ code लिखते हैं, जो automatically execute होता है
 
@@ -607,7 +607,7 @@ Static initializer block को static keyword के साथ लिखा ज
 
 
 
-##  Constructor Chaining
+###  Constructor Chaining
 
 जब एक constructor दूसरे constructor को call करता है, तो उसे Constructor Chaining कहते हैं।
 
@@ -678,7 +678,7 @@ class Animal {
 
 
 
-## Pass by Value / Pass by Reference
+### Pass by Value / Pass by Reference
 
 Pass by value and pass by reference are two different ways of passing arguments to a function or method. In pass by value, a copy of the variable's value is passed to the function, so any changes made to the parameter inside the function do not affect the original variable. In pass by reference, a direct reference to the variable is passed, meaning that changes made to the parameter inside the function will directly affect the original variable.
 
@@ -686,7 +686,7 @@ Pass by value and pass by reference are two different ways of passing arguments 
 Java is always Pass by Value. Java में Pass by Reference नहीं होता।
 
 
-### 1. Pass by Value क्या होता है?
+#### 1. Pass by Value क्या होता है?
 
 इसमें method को original variable की value की एक copy मिलती है।
 
@@ -724,7 +724,7 @@ Internally क्या हुआ?
 4. Original variable a अभी भी 10 है।
 
 
-### 2. Pass by Reference क्या होता है?
+#### 2. Pass by Reference क्या होता है?
 
 
 Pass by Reference का मतलब है कि method को variable का direct reference दिया जाता है।
@@ -755,7 +755,7 @@ Pass by Reference का मतलब है कि method को variable क�
 
 
 
-## Inheritance
+### Inheritance
 
 Inheritance is a fundamental concept in object-oriented programming where a new class (called a subclass or derived class) acquires properties and behaviors from an existing class (called a superclass or base class). This allows for code reuse and the creation of hierarchical relationships between classes, promoting a more organized and maintainable codebase. The subclass can extend the superclass by adding new attributes and methods or overriding existing ones.
 
@@ -779,6 +779,193 @@ Inheritance का मतलब है कि एक class दूसरी class
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Encapsulation
+
+Encapsulation is a fundamental concept in object-oriented programming where data and the methods that operate on that data are bundled together as a single unit. This unit, often a class, hides the internal state of the object from the outside world and only exposes a controlled interface for interacting with it. This protects the data from accidental modification and allows for easier maintenance and modification of the code.
+
+Encapsulation is one of the four fundamental OOP concepts
+
+    /* File name : EncapTest.java */
+    public class EncapTest {
+        private String name;
+        private String idNum;
+        private int age;
+
+        public int getAge() {
+            return age;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getIdNum() {
+            return idNum;
+        }
+
+        public void setAge( int newAge) {
+            age = newAge;
+        }
+
+        public void setName(String newName) {
+            name = newName;
+        }
+
+        public void setIdNum( String newId) {
+            idNum = newId;
+        }
+    }
+
+The fields of a class can be made read-only or write-only.
+
+A class can have total control over what is stored in its fields.
+
+    // Class "Person"
+    class Person {
+    private String name;
+    private int age;
+
+    // Setter Methods
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    // Getter methods
+    public String getName() {
+        return this.name;
+    }
+
+    public int getAge() {
+        return this.age;
+    }
+    }
+
+    // The Main class to test encapsulated class "Person"
+    public class Main {
+    public static void main(String args[]) {
+    // Objects to Person class
+    Person per1 = new Person();
+    Person per2 = new Person();
+
+    // Setting the values
+    per1.setName("Robert");
+    per1.setAge(21);
+
+    per2.setName("Riyan");
+    per2.setAge(22);
+
+    // Printing the values
+    System.out.println("Person 1: Name : " + per1.getName() + " Age : " + per1.getAge());
+    System.out.println("Person 2: Name : " + per2.getName() + " Age : " + per2.getAge());
+
+    }
+    }
+
+### Interfaces
+
+An interface in Java is a blueprint of a class. It specifies a set of methods that a class must implement if it claims to implement the interface. Think of it as a contract: any class that "signs" the contract (implements the interface) agrees to provide specific behaviors (methods). Interfaces can also contain constants (static final variables). They help achieve abstraction and multiple inheritance in Java.
+
+    public interface MyInterface {
+
+        public String hello = "Hello";
+
+        public void sayHello();
+    }
+
+A class that implements an interface must implement all the methods declared in the interface. The methods must have the exact same signature (name + parameters) as declared in the interface. The class does not need to implement (declare) the variables of an interface. Only the methods.
+
+
+Once a Java class implements an Java interface you can use an instance of that class as an instance of that interface.
+
+    MyInterface myInterface = new MyInterfaceImpl();
+
+    myInterface.sayHello();
+
+### Method Overloading and Overriding
+
+Method overloading allows you to define multiple methods in the same class with the same name but different parameters (different number, types, or order of parameters). Method overriding, on the other hand, occurs when a subclass provides a specific implementation for a method that is already defined in its superclass. The method signature (name and parameters) must be the same in both the superclass and the subclass for overriding to occur.
+
+    Comparing overriding and overloading
+        Overriding	                                                        Overloading
+        Implements “runtime polymorphism”	                                Implements “compile time polymorphism”
+        The method call is determined at runtime based on the object type	The method call is determined at compile time
+        Occurs between superclass and subclass	                            Occurs between the methods in the same class
+        Have the same signature (name and method arguments)	                Have the same name, but the parameters are different
+        On error, the effect will be visible at runtime	                    On error, it can be caught at compile time
+
+
+
+### Static vs Dynamic Binding
+
+Static binding, also known as early binding, happens at compile time. The compiler knows exactly which method will be called based on the type of the variable. Dynamic binding, or late binding, occurs at runtime. The specific method to be called is determined based on the actual object type, not the variable type, allowing for more flexibility and polymorphism.
+
+Polymorphism allows an object to take multiple forms – when a method exhibits polymorphism, the compiler has to map the name of the method to the final implementation.
+
+If it’s mapped at compile time, it’s a static or early binding.
+
+If it’s resolved at runtime, it’s known as dynamic or late binding.
+
+
+    public class Animal {
+
+        static Logger logger = LoggerFactory.getLogger(Animal.class);
+
+        public void makeNoise() {
+            logger.info("generic animal noise");
+        }
+
+        public void makeNoise(Integer repetitions) {
+            while(repetitions != 0) {
+                logger.info("generic animal noise countdown " + repetitions);
+                repetitions -= 1;
+            }
+        }
+    }
+
+
+    public class Dog extends Animal {
+
+        static Logger logger = LoggerFactory.getLogger(Dog.class);
+    
+        @Override
+        public void makeNoise() {
+            logger.info("woof woof!");
+        }
+    }
+
+
+On overloading a method, like the makeNoise() of Animal class, the compiler will resolve the method and its code at compile time. This is an example of static binding.
+
+However, if we assign an object of type Dog to a reference of type Animal, the compiler will resolve the function-code mapping at runtime. This is dynamic binding.
 
 
 
@@ -1022,11 +1209,35 @@ A generic class uses a type parameter to work with different data types.
 
 These are naming conventions, not mandatory keywords.
 Parameter	Meaning
-T	Type
-E	Element
-K	Key
-V	Value
-N	Number
+T	        Type
+E	        Element
+K	        Key
+V	        Value
+N	        Number
+
+
+
+
+
+## MultiThreading
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1262,6 +1473,24 @@ Suppose you have this JSON data in your user.json file:
 You want to convert this JSON data into a Java User object.That's called Deserialization.
 
 Jackson is a popular Java library used to convert JSON into Java objects and vice versa.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

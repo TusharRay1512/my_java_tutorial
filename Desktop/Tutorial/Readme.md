@@ -1252,15 +1252,40 @@ N	        Number
 
 
 
-## MultiThreading
+## Java Concurrency and Multithreading
 
 
+Concurrency is the ability of a program to execute multiple tasks seemingly simultaneously. This doesn't necessarily mean they are running at the exact same instant, but rather that their execution overlaps in time. This can be achieved through techniques like multithreading, where a single program is divided into multiple threads that can run concurrently, or through asynchronous programming, where tasks can be started and then the program can continue executing other tasks without waiting for the first task to complete.
 
 
+The java.util.concurrent package provides tools for creating concurrent applications.
+
+#### Executor
+
+Executor is an interface that represents an object that executes provided tasks.
+
+#### ExecutorService
+
+ExecutorService is a complete solution for asynchronous processing. It manages an in-memory queue and schedules submitted tasks based on thread availability.
 
 
+### Threads
+
+A thread is the smallest unit of execution within a Java process that allows a program to perform multiple tasks simultaneously. It represents an independent path of execution that shares the same memory space as other threads within the same application. Java manages these threads through the Thread class or by implementing the Runnable interface, enabling developers to execute background operations concurrently without blocking the main application flow.
 
 
+### Virtual Threads
+
+Virtual Threads are lightweight threads managed by the Java Virtual Machine (JVM). Unlike traditional operating system threads, which are relatively expensive to create and manage, virtual threads are designed to be extremely lightweight, allowing for the creation of millions of them. They are intended to improve the scalability and concurrency of Java applications by making it easier to write code that can handle a large number of concurrent operations without the overhead associated with traditional threads.
+
+
+### Java Memory Model
+
+The Java Memory Model (JMM) defines how threads in Java interact with memory. It specifies how and when different threads can see writes to shared variables, addressing issues like data visibility and race conditions in concurrent programs.
+
+### Volatile Keyword
+
+The volatile keyword in Java is a modifier that can be applied to instance variables. It ensures that all threads see the most up-to-date value of a variable. Without volatile, each thread might cache its own copy of the variable, leading to inconsistencies when multiple threads access and modify it concurrently. Using volatile forces the thread to read the variable's value directly from main memory, and write changes directly back to main memory, bypassing the thread's local cache.
 
 
 

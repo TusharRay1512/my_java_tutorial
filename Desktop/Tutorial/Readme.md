@@ -28,6 +28,29 @@ Java compiler ke paas kuch strict rules hain:
     
     Compiler in sabko rules ke according analyze karta hai.
 
+### Interview Questions
+
+1. What are the basic components of Java syntax?
+- Answer: Keywords, identifiers, literals, operators, separators, comments, statements, classes, methods, and variables.
+2. What is the purpose of the `main` method in a Java application?
+- Answer: It is the entry point where the JVM starts executing a standalone Java application.
+3. Why is Java a case-sensitive language?
+- Answer: Java distinguishes uppercase and lowercase characters in identifiers and keywords, so `age` and `Age` are different.
+4. What is a keyword in Java? Give examples.
+- Answer: A keyword is a reserved word with predefined meaning, such as `class`, `public`, `static`, `void`, and `int`.
+5. What is the difference between an identifier and a literal?
+- Answer: An identifier names a program element, while a literal is a fixed value written directly in code.
+6. What is the role of semicolons and braces in Java?
+- Answer: A semicolon terminates a statement; braces group declarations and statements into a block.
+7. What are comments, and what types are supported in Java?
+- Answer: Comments document code and are ignored by the compiler; Java supports line, block, and documentation comments.
+8. What are Java access modifiers?
+- Answer: `public`, `protected`, package-private (no modifier), and `private` control member and class visibility.
+9. What is the difference between a source file and a class file?
+- Answer: A `.java` source file contains human-readable code, while a `.class` file contains compiled JVM bytecode.
+10. Why must the public class name match the Java file name?
+- Answer: The Java compiler uses that convention so it can find the source file and compiled public type.
+
 
 ## 2. Lifecycle of a Program
 The lifecycle of a Java program describes the sequence of stages a source file undergoes to become an executable application.
@@ -113,6 +136,29 @@ Ye theoretically different operating systems par same bytecode ho sakta hai:beca
     ▼
     Program Output
 
+### Interview Questions
+
+1. What happens to a Java program from source code to execution?
+- Answer: `javac` compiles `.java` source to `.class` bytecode, then the JVM loads, verifies, and executes it.
+2. What is the role of the `javac` compiler?
+- Answer: It checks Java source code and translates valid source into platform-independent bytecode.
+3. What is Java bytecode?
+- Answer: Bytecode is JVM instruction format stored in `.class` files.
+4. How does the JVM make Java platform-independent?
+- Answer: It provides platform-specific implementations that execute the same portable bytecode format.
+5. What is the difference between JDK, JRE, and JVM?
+- Answer: JDK provides development tools, JRE provides runtime libraries, and JVM executes bytecode.
+6. What is the responsibility of the class loader?
+- Answer: It locates, reads, and loads required classes into the JVM.
+7. What does bytecode verification ensure?
+- Answer: It checks structure and type safety so invalid bytecode cannot compromise the runtime.
+8. What is the role of the interpreter and JIT compiler?
+- Answer: The interpreter begins execution; the JIT compiler translates frequently used bytecode into optimized native code.
+9. What does “Write Once, Run Anywhere” mean in Java?
+- Answer: Compiled bytecode can run on any system with a compatible JVM.
+10. Is the `.class` file platform-independent or the JVM platform-independent?
+- Answer: The `.class` bytecode is platform-independent, while the JVM implementation is platform-specific.
+
 ## 3. Data Types
 
 Java mein Data Types define karte hain ki kisi variable mein kis type ka data store hoga, us data ko kitni memory chahiye, aur us par kaun-se operations perform kiye ja sakte hain.
@@ -144,6 +190,29 @@ float	32 bit floating point value
 
 double	64 bit floating point value
 
+### Interview Questions
+
+1. How are Java data types categorized?
+- Answer: They are categorized as primitive types and reference/object types.
+2. What is the difference between primitive types and reference types?
+- Answer: Primitive variables hold values directly; references hold addresses pointing to objects.
+3. How much memory does each primitive Java type use?
+- Answer: `boolean`/size JVM-dependent, `byte` 1 byte, `short`/`char` 2 bytes, `int`/`float` 4 bytes, and `long`/`double` 8 bytes.
+4. Why is `char` 16 bits in Java?
+- Answer: It uses 16-bit UTF-16 code units to support Unicode character representation.
+5. What is the default value of primitive instance variables?
+- Answer: Numeric types default to zero, `char` to `'\u0000'`, and `boolean` to `false`.
+6. What is autoboxing and unboxing?
+- Answer: Autoboxing converts primitive values to wrapper objects; unboxing converts wrappers back to primitives.
+7. What is the difference between `int` and `Integer`?
+- Answer: `int` is a primitive value, while `Integer` is an immutable object wrapper.
+8. How are object references different from primitive values?
+- Answer: A reference identifies object memory and can be `null`; a primitive always holds a value directly.
+9. Can multiple variables refer to the same object in Java?
+- Answer: Yes, each reference can point to the same object instance.
+10. What is the difference between `float` and `double`?
+- Answer: `float` is 32-bit single precision; `double` is 64-bit double precision.
+
 
 
 ## 4. Variables and Scopes 
@@ -161,6 +230,29 @@ Parameters: A parameter is a variable that is passed to a method when the method
 
 #### Scopes : The scope of a variable determines where in your code you can access and use that variable. Understanding scope is crucial to avoid naming conflicts and ensure data is accessed correctly within different parts of your program.
 
+### Interview Questions
+
+1. What types of variables exist in Java?
+- Answer: Instance variables, static/class variables, local variables, and parameters.
+2. What is the difference between an instance variable and a static variable?
+- Answer: Instance variables belong to each object; static variables belong to the class and are shared.
+3. What is a local variable?
+- Answer: It is declared inside a method or block and exists only within that scope.
+4. What is a method parameter?
+- Answer: It is a variable that receives a value passed to a method.
+5. What is variable scope?
+- Answer: Scope defines the region of code where a variable is accessible.
+6. What are the rules for declaring local variables?
+- Answer: They must be declared before use and must be definitely assigned before read.
+7. Can local variables have default values?
+- Answer: No, they do not receive default values automatically.
+8. What happens when a local variable shadows an instance variable?
+- Answer: The local variable hides the instance variable in that scope.
+9. How can an instance variable be accessed when it is shadowed?
+- Answer: Use `this.variableName` to access the instance variable explicitly.
+10. How does variable scope help prevent naming and access problems?
+- Answer: It limits lifetime and visibility, reducing accidental access and collisions.
+
 
 ## 5. TypeCasting
 
@@ -175,16 +267,85 @@ Type casting is the process of converting a variable from one data type to anoth
 2. Narrowing Type Casting :
 Narrowing type casting is the process of reducing a larger data type to a smaller one. Other names for this are casting up or explicit type casting in Java. It does not happen on its own. If we do not do this explicitly, we will get a compile-time error. The narrowing type casting is unsafe because data loss might occur due to the smaller range of allowed values of the lower data type. A cast operator helps in explicit casting.
 
+### Interview Questions
+
+1. What is type casting in Java?
+- Answer: It is the conversion of a value or reference from one type to another.
+2. What is widening primitive conversion?
+- Answer: Converting a smaller primitive type to a larger compatible type, such as `int` to `long`.
+3. What is narrowing primitive conversion?
+- Answer: Converting a larger primitive type to a smaller type using an explicit cast.
+4. What is the difference between implicit and explicit casting?
+- Answer: Implicit casting happens automatically; explicit casting uses a cast operator.
+5. Give an example of safe widening conversion.
+- Answer: `long value = 25;` widens an `int` without losing data.
+6. Why can narrowing conversion cause data loss?
+- Answer: The target type may not represent the source value, such as `300` cast to `byte`.
+7. What is an incompatible type cast?
+- Answer: Casting types that do not have a valid conversion relationship, such as `String` to `int`.
+8. What is the difference between casting primitives and objects?
+- Answer: Primitive casting changes numeric representation; object casting changes the reference view within a hierarchy.
+9. What is type casting in an inheritance hierarchy?
+- Answer: Upcasting moves to a supertype; downcasting requires an explicit cast to a subtype.
+10. What is the difference between `instanceof` and an explicit object cast?
+- Answer: `instanceof` safely checks the runtime type, while a cast performs conversion and may throw `ClassCastException`.
+
 
 ## 6. Strings and Methods
 
 Strings are sequences of characters, like words or sentences, used to represent text in programming. Methods are actions you can perform on these strings, such as finding their length, changing their case (uppercase or lowercase), or extracting parts of them. These methods allow you to manipulate and work with text data effectively.
+
+### Interview Questions
+
+1. Why are Java `String` objects immutable?
+- Answer: Their value cannot change after construction, making strings safe for sharing and caching.
+2. What is the difference between `==` and `equals()` for strings?
+- Answer: `==` compares references; `equals()` compares character content.
+3. What is the Java String Constant Pool?
+- Answer: It is a JVM-managed pool that reuses certain string literals.
+4. What is the difference between `String`, `StringBuilder`, and `StringBuffer`?
+- Answer: `String` is immutable; `StringBuilder` and `StringBuffer` are mutable, with `StringBuffer` being synchronized.
+5. When should you use `StringBuilder` instead of `StringBuffer`?
+- Answer: Use `StringBuilder` for mutable string operations in a single-threaded context.
+6. What is string concatenation, and how is it implemented?
+- Answer: It joins strings; simple literal cases may optimize to one string, and repeated runtime concatenation often uses builder-like code.
+7. What does the `substring()` method do?
+- Answer: It returns a portion of a string between the specified indexes.
+8. What is the difference between `charAt()` and `length()`?
+- Answer: `charAt(index)` returns one character; `length()` returns the total character count.
+9. What happens when you call methods on a `null` string reference?
+- Answer: It throws `NullPointerException` unless the code handles `null` explicitly.
+10. What is interning, and how does `String.intern()` work?
+- Answer: Interning returns the canonical pooled reference for a string; `intern()` adds or finds the string in the pool.
 
 
 
 ## 7. Varargs 
 
 Varargs ka full form hai Variable Arguments. Iska matlab hai ki ek method ko tum zero, one, ya multiple arguments pass kar sakte ho, bina har argument ke liye alag parameter declare kiye.
+
+### Interview Questions
+
+1. What are varargs in Java?
+- Answer: Varargs let a method accept zero or more arguments of a declared type.
+2. How is a varargs parameter declared in a method?
+- Answer: It uses ellipsis syntax: `Type... name`.
+3. How are varargs arguments received inside a method?
+- Answer: They are received as an array of the declared element type.
+4. Can a method have more than one varargs parameter?
+- Answer: No, a method may have only one varargs parameter.
+5. Can varargs be mixed with normal parameters?
+- Answer: Yes, normal parameters may precede the varargs parameter.
+6. What is the rule for the position of a varargs parameter?
+- Answer: It must be the last parameter in the method signature.
+7. How do you call a varargs method with no arguments?
+- Answer: Pass no arguments for that parameter, so the method receives an empty array.
+8. How do varargs differ from passing an array?
+- Answer: Varargs allow individual arguments at the call site and internally pass them as an array.
+9. Can varargs cause overloaded method ambiguity?
+- Answer: Yes, when overloads differ only in broad or common varargs signatures.
+10. Should varargs use an array or a collection for a large number of arguments?
+- Answer: Both can work; collections are preferable when the API needs collection operations or a large flexible data model.
 
 
 ## 8. Arrays 
@@ -204,6 +365,29 @@ Java allows you to create an array of references to any type of object (to insta
 int[]   ints2 = { 1,2,3,4,5,6,7,8,9,10 }; 
 
  String[] strings = {"one", "two", "three"};
+
+### Interview Questions
+
+1. What is an array in Java?
+- Answer: An array is a fixed-size ordered container of elements with the same component type.
+2. How are arrays stored in memory?
+- Answer: Arrays are objects whose elements occupy contiguous JVM-managed storage.
+3. What is the difference between an array and an ArrayList?
+- Answer: Arrays have fixed size and direct indexing; ArrayList is resizable and provides collection methods.
+4. Can a Java array change its size after creation?
+- Answer: No, but elements can change or be replaced.
+5. What is the default value of array elements?
+- Answer: Numeric elements are zero, booleans false, chars `'\u0000'`, and reference elements `null`.
+6. How does the array index range work?
+- Answer: Valid indexes range from `0` through `length - 1`.
+7. What exception occurs for an invalid array index?
+- Answer: `ArrayIndexOutOfBoundsException`.
+8. How do you create a two-dimensional array?
+- Answer: Use syntax such as `int[][] matrix = new int[3][4];`.
+9. How do you sort or search array elements?
+- Answer: Use `Arrays.sort()` and `Arrays.binarySearch()` or implement linear search.
+10. What is the difference between a primitive array and an object array?
+- Answer: A primitive array stores primitive values; an object array stores references to objects.
 
 ## OOPS
 
@@ -1000,6 +1184,28 @@ On overloading a method, like the makeNoise() of Animal class, the compiler will
 
 However, if we assign an object of type Dog to a reference of type Animal, the compiler will resolve the function-code mapping at runtime. This is dynamic binding.
 
+### Interview Questions
+
+1. What are the four main pillars of object-oriented programming?
+- Answer: Encapsulation, inheritance, polymorphism, and abstraction.
+2. What is the difference between a class and an object?
+- Answer: A class is a type or blueprint; an object is a runtime instance of that type.
+3. How does inheritance promote code reuse?
+- Answer: Subclasses reuse superclass fields and methods and can add or override behavior.
+4. What is abstraction, and how are abstract classes different from interfaces?
+- Answer: Abstraction exposes essential behavior and hides implementation; abstract classes can hold state and implementation, while interfaces primarily define contracts.
+5. What is encapsulation, and how does it protect object state?
+- Answer: It hides fields behind controlled access and validates changes through methods.
+6. What is polymorphism?
+- Answer: It lets a single method or reference act according to multiple runtime types.
+7. What is the difference between method overloading and method overriding?
+- Answer: Overloading varies parameters in the same class; overriding replaces a superclass method with the same signature.
+8. What is the difference between static binding and dynamic binding?
+- Answer: Static binding resolves overloaded or static calls at compile time; dynamic binding resolves instance overrides at runtime.
+9. What is the purpose of the `final` keyword?
+- Answer: It prevents reassignment of variables, overriding of methods, or subclassing of classes.
+10. What are nested and inner classes, and when should they be used?
+- Answer: Nested classes are declared in another class; inner classes are instance-associated and are useful for tightly coupled helper or callback types.
 
 
 
@@ -1248,7 +1454,28 @@ K	        Key
 V	        Value
 N	        Number
 
+### Interview Questions
 
+1. What is the difference between a Collection and a Map?
+- Answer: Collection stores individual elements; Map stores unique-key-to-value pairs.
+2. What is the difference between an array and an ArrayList?
+- Answer: Arrays are fixed-size and language-level containers; ArrayList is resizable and part of the Collections Framework.
+3. When should you use a Set instead of a List?
+- Answer: Use Set when uniqueness is required and element position or duplicates are not important.
+4. What is the difference between HashSet, LinkedHashSet, and TreeSet?
+- Answer: HashSet has no order guarantee, LinkedHashSet preserves insertion order, and TreeSet maintains sorted order.
+5. How does HashMap store key-value pairs?
+- Answer: It hashes keys into buckets and uses collision handling, typically trees or linked nodes.
+6. What is the difference between HashMap and Hashtable?
+- Answer: HashMap is unsynchronized and permits one null key and null values; Hashtable is synchronized and rejects null keys and values.
+7. What is the contract between `hashCode()` and `equals()`?
+- Answer: Equal objects must have the same hash code; unequal objects may share a hash code.
+8. How does a Queue differ from a Deque?
+- Answer: Queue normally operates at head and tail; Deque supports insertion and removal at both ends.
+9. How is a Stack implemented and what principle does it follow?
+- Answer: It follows LIFO and provides push/pop operations, as implemented by `java.util.Stack` or `Deque`.
+10. What is the purpose of an Iterator, and how does fail-fast behavior work?
+- Answer: Iterator traverses collections one element at a time; fail-fast iterators detect concurrent structural modification and throw `ConcurrentModificationException`.
 
 
 
@@ -1287,6 +1514,28 @@ The Java Memory Model (JMM) defines how threads in Java interact with memory. It
 
 The volatile keyword in Java is a modifier that can be applied to instance variables. It ensures that all threads see the most up-to-date value of a variable. Without volatile, each thread might cache its own copy of the variable, leading to inconsistencies when multiple threads access and modify it concurrently. Using volatile forces the thread to read the variable's value directly from main memory, and write changes directly back to main memory, bypassing the thread's local cache.
 
+### Interview Questions
+
+1. What is the difference between concurrency and parallelism?
+- Answer: Concurrency manages overlapping tasks; parallelism executes tasks simultaneously on multiple cores.
+2. What is a thread in Java?
+- Answer: A thread is an independent execution path within a JVM process.
+3. How can a thread be created in Java?
+- Answer: Extend `Thread`, implement `Runnable`, implement `Callable`, or submit tasks to an executor.
+4. What is the difference between `Runnable` and `Callable`?
+- Answer: `Runnable` cannot return a result or checked exception; `Callable` can return a value and may throw an exception.
+5. What is an `Executor` and why is it used?
+- Answer: `Executor` is a task execution abstraction that decouples submission from thread creation.
+6. What is `ExecutorService`, and how is it shut down?
+- Answer: It extends executor lifecycle management and is shut down with `shutdown()` or `shutdownNow()`.
+7. What is a race condition?
+- Answer: It occurs when correct behavior depends on the timing of concurrent access to shared data.
+8. How does the `volatile` keyword affect memory visibility?
+- Answer: It makes reads and writes directly visible across threads and prevents variable caching.
+9. What is a synchronized block or method?
+- Answer: It provides mutual exclusion, allowing one thread at a time to execute the protected code.
+10. What are virtual threads, and how do they differ from platform threads?
+- Answer: Virtual threads are lightweight JVM-managed threads designed for high concurrency; platform threads map heavily to OS threads.
 
 
 
@@ -1532,6 +1781,28 @@ You want to convert this JSON data into a Java User object.That's called Deseria
 
 Jackson is a popular Java library used to convert JSON into Java objects and vice versa.
 
+### Interview Questions
+
+1. What is serialization in Java?
+- Answer: It is converting an object into a transferable or storable representation.
+2. What is deserialization?
+- Answer: It reconstructs an object from a serialized byte stream or structured format.
+3. What is the difference between serialization and deserialization?
+- Answer: Serialization writes object state; deserialization reads state and creates an object.
+4. What does the `Serializable` interface represent?
+- Answer: It is a marker interface indicating that a class supports Java object serialization.
+5. What is `serialVersionUID`?
+- Answer: It is a version identifier used to validate compatibility of serialized class forms.
+6. What is the purpose of the `transient` keyword?
+- Answer: It excludes a field from Java serialization.
+7. How does Jackson perform JSON serialization?
+- Answer: It inspects Java properties and writes them according to configured mappings and annotations.
+8. What is the role of a deserializer or `ObjectMapper`?
+- Answer: The deserializer converts JSON values into Java types; `ObjectMapper` orchestrates Jackson conversion.
+9. How can unknown JSON fields be handled during deserialization?
+- Answer: Ignore them with configuration or annotations, or map them when supported.
+10. What are the security risks of deserializing untrusted data?
+- Answer: It can expose code execution or data integrity risks, so untrusted data should be validated or blocked.
 
 
 
@@ -1562,6 +1833,143 @@ Jackson is a popular Java library used to convert JSON into Java objects and vic
 
 
 
+
+
+
+## Proxy in Spring
+
+In Java and Spring Boot, Proxy means a middleman object that controls access to another object.
+
+in Spring, a Proxy sits between the client and the actual object.
+
+
+    @Service
+    public class UserService {
+
+        public void createUser() {
+            System.out.println("User created!");
+        }
+    }
+
+Spring automatically creates proxies for beans when necessary.
+
+There are two major types:
+
+1. JDK Dynamic Proxy
+- Uses Java's built-in Proxy API.
+- Works with interfaces.
+- Creates a proxy implementing the same interface.
+
+2. CGLIB Proxy
+- Creates a subclass of your actual class.
+- Does not require an interface.
+- Cannot proxy final classes through subclassing, and final methods cannot be overridden.
+
+
+
+Normally, you might think the execution happens like this:
+    Client
+
+    Calls createUser()
+
+    UserService
+
+    Executes business logic
+
+
+But with Spring AOP, it works like this:
+        Client
+
+        Proxy Object
+
+        Acts as a middleman
+            - Logging
+            - Security checks
+            - Transaction management
+
+        Actual UserService
+
+        Executes business logic
+
+
+The client calls the proxy, and the proxy handles additional operations before forwarding the call to the actual object.
+
+### Interview Questions
+
+1. What is a proxy in Spring?
+- Answer: It is an intermediary object wrapping or extending a target bean to add framework behavior.
+2. Why does Spring use proxy objects?
+- Answer: To add cross-cutting behavior such as transactions, caching, security, and logging.
+3. What is a JDK dynamic proxy?
+- Answer: A runtime proxy implementing interfaces through Java reflection APIs.
+4. What is a CGLIB proxy?
+- Answer: A subclass-based proxy that can wrap classes when interfaces are unavailable.
+5. Which proxy type is used with interface-based Spring beans?
+- Answer: JDK dynamic proxies are commonly used for interface-based proxies.
+6. What are the limitations of CGLIB proxies?
+- Answer: It cannot subclass final classes and cannot override final methods.
+7. How can proxying cause self-invocation problems?
+- Answer: Calling one bean method from another method inside the target bypasses the proxy, so proxy-added advice may not run.
+8. Why is an annotation such as `@Transactional` often applied through a proxy?
+- Answer: The proxy intercepts public calls and starts or joins transactions around the target method.
+9. What is reflection in Java?
+- Answer: It allows runtime inspection and invocation of classes, methods, fields, and constructors.
+10. How does Spring decide when to proxy a bean?
+- Answer: It uses bean interfaces, proxy settings, and matching AOP or framework annotations.
+
+
+##### A Proxy is an object that acts as an intermediary between a client and the actual target object, allowing Spring to add additional behavior such as logging, security, and transaction management without changing the target object's business logic.
+
+@Cacheable is an annotation in Spring Boot that helps us store the result of a method in a cache so that we don't need to execute the same method repeatedly.
+
+
+Reflection is a feature in Java that allows a program to inspect and interact with its own classes, methods, fields, and constructors at runtime.
+
+        ClassLoader mohanClass = mohan.getClass().getClassLoader();
+        Class[] interfaces = mohan.getClass().getInterfaces();
+        Person proxyMohan =(Person) Proxy.newProxyInstance(mohanClass,interfaces,new PersonInvocationHandler(mohan));
+        proxyMohan.introduce(mohan.getName());
+
+
+
+
+## Spring AOP (Aspect oriented programming)
+
+Spring AOP (Aspect-Oriented Programming) lets developers add behavior to existing code without changing it directly, by defining cross-cutting concerns like logging, security, or transaction management as separate aspects. It works by intercepting method calls through proxies and applying the extra logic before, after, or around the original method. Spring uses AOP internally for features such as @Transactional, and developers can define their own aspects for reusable functionality.
+
+### Interview Questions
+
+1. What is Aspect-Oriented Programming?
+- Answer: It separates cross-cutting concerns from core business logic using aspects and interception.
+2. What is a cross-cutting concern?
+- Answer: Behavior shared across multiple components, such as logging, security, caching, or transactions.
+3. What is an aspect in Spring AOP?
+- Answer: An aspect is a module that contains advice and pointcuts for cross-cutting behavior.
+4. What is an advice, and what types are available?
+- Answer: Advice is behavior executed at join points; common types are before, after, after-returning, after-throwing, and around.
+5. What is a join point?
+- Answer: A join point is a point during execution where advice may run, usually a method invocation.
+6. What is a pointcut?
+- Answer: A pointcut is an expression that selects join points.
+7. What is the difference between execution and within pointcuts?
+- Answer: `execution` matches method executions; `within` matches join points inside selected types.
+8. How does Spring implement AOP?
+- Answer: Spring generally uses proxies and runtime interception for supported join points.
+9. What happens with `@Before`, `@After`, and `@Around` advice?
+- Answer: Before runs prior to the method, after runs after completion, and around wraps execution and controls whether it proceeds.
+10. What is the difference between Spring AOP and AspectJ?
+- Answer: Spring AOP is proxy-based and method-focused; AspectJ is a full weaving framework supporting more join points.
+
+
+### A Join Point is a point during program execution where an Aspect's advice can be applied.
+
+### A Pointcut is an expression that selects which Join Points should execute your advice.
+
+    Join Point	                            Pointcut
+    A possible execution point              Selects execution points
+    Represents a method execution in Spring AOP	Represents a matching expression
+    Example: login()	                    Example: execution(* UserService.login(..))
+    Where advice can execute	            Where advice should execute
 
 ## Spring Security 
 
@@ -1660,8 +2068,33 @@ A base class that provides a convenient way to configure Spring Security for you
 
 
 
+### Interview Questions
+
+1. What is Spring Security?
+- Answer: It is a framework for authentication, authorization, CSRF protection, and common web security concerns.
+2. What is the difference between authentication and authorization?
+- Answer: Authentication verifies identity; authorization determines permitted actions or resources.
+3. What is the `SecurityContext`?
+- Answer: It holds the current thread's authentication and security state for the request.
+4. How does `ThreadLocal` relate to Spring Security request processing?
+- Answer: It can store request-specific security state so the current authentication is available during execution.
+5. What is a security filter chain?
+- Answer: It is an ordered series of filters that authenticate requests and apply security rules.
+6. What is the deprecated `WebSecurityConfigurerAdapter` used for?
+- Answer: It was a base class for overriding Spring Security HTTP and authentication configuration.
+7. How do modern Spring Security applications configure security rules?
+- Answer: They declare `SecurityFilterChain` and supporting beans with the component-based configuration style.
+8. What is CSRF, and how does Spring Security help prevent it?
+- Answer: CSRF tricks a browser into making an unauthorized state-changing request; Spring Security validates tokens for protected operations.
+9. What is the difference between a role and an authority?
+- Answer: Roles are coarse-grained authorities, commonly prefixed `ROLE_`; authorities are fine-grained permission strings.
+10. How does Spring Security integrate authentication with authorization?
+- Answer: Authentication creates an `Authentication` object, and authorization checks its granted authorities for the requested resource.
+
+ @PreAuthorize is a Spring Security annotation used to check whether a user has permission to execute a method before that method runs.
 
 
+######  Latency is the time delay between an action or request and the corresponding response
 
 ## Networking related concept 
 
@@ -1679,3 +2112,26 @@ A base class that provides a convenient way to configure Spring Security for you
 
     
 जब आपका ब्राउज़र (Chrome) और YouTube का सर्वर आपस में बात करते हैं, तो असल में दोनों तरफ़ के OS में बने दो सॉकेट एक वर्चुअल पाइप (Pipe) से जुड़ जाते हैं—एक तरफ़ से डेटा डाला जाता है और दूसरी तरफ़ निकलता है।
+
+### Interview Questions
+
+1. What is a socket in Java networking?
+- Answer: A socket is an endpoint for bidirectional communication identified by an IP address and port.
+2. What is the difference between IP address and port number?
+- Answer: The IP address identifies a host; the port identifies an application or service on that host.
+3. What is the difference between TCP and UDP?
+- Answer: TCP is connection-oriented and reliable; UDP is connectionless and lower-overlap but does not guarantee delivery.
+4. What is the purpose of `ServerSocket` in Java?
+- Answer: It listens for incoming TCP connections on a server port.
+5. What is the purpose of `Socket` in Java?
+- Answer: It represents one established TCP connection and provides input and output streams.
+6. What is a client in network communication?
+- Answer: A client initiates a connection or request to a server.
+7. What is a server in network communication?
+- Answer: A server listens for and responds to requests from clients.
+8. What is a protocol?
+- Answer: A protocol is an agreed set of rules for formatting and exchanging network messages.
+9. What is blocking I/O?
+- Answer: It is I/O that pauses the thread until the operation reads or writes enough data to complete.
+10. What is the difference between blocking and non-blocking networking?
+- Answer: Blocking APIs wait for I/O; non-blocking APIs return control and continue through events or readiness notifications.

@@ -52,6 +52,9 @@ Java compiler ke paas kuch strict rules hain:
 - Answer: The Java compiler uses that convention so it can find the source file and compiled public type.
 
 
+
+
+
 ## 2. Lifecycle of a Program
 The lifecycle of a Java program describes the sequence of stages a source file undergoes to become an executable application.
 It begins with writing code in a .java file, which is then compiled by the javac compiler into platform-independent 
@@ -158,6 +161,7 @@ Ye theoretically different operating systems par same bytecode ho sakta hai:beca
 - Answer: Compiled bytecode can run on any system with a compatible JVM.
 10. Is the `.class` file platform-independent or the JVM platform-independent?
 - Answer: The `.class` bytecode is platform-independent, while the JVM implementation is platform-specific.
+
 
 ## 3. Data Types
 
@@ -1970,6 +1974,14 @@ Spring AOP (Aspect-Oriented Programming) lets developers add behavior to existin
     Represents a method execution in Spring AOP	Represents a matching expression
     Example: login()	                    Example: execution(* UserService.login(..))
     Where advice can execute	            Where advice should execute
+
+- @PreAuthorize = Check permission before execution.
+- @PostAuthorize = Check permission after execution.
+- @EnableMethodSecurity = Enables method-level security.
+
+
+
+
 
 ## Spring Security 
 

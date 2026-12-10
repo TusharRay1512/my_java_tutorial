@@ -2147,3 +2147,17 @@ A base class that provides a convenient way to configure Spring Security for you
 - Answer: It is I/O that pauses the thread until the operation reads or writes enough data to complete.
 10. What is the difference between blocking and non-blocking networking?
 - Answer: Blocking APIs wait for I/O; non-blocking APIs return control and continue through events or readiness notifications.
+
+
+
+
+
+
+    The CAP theorem (also called Brewer's theorem) states that a distributed data store can guarantee at most two of three properties—Consistency, Availability, and Partition Tolerance—at the same time. Because network failures happen in distributed systems, partition tolerance is practically required, forcing a trade-off between consistency and availability during a network split
+
+
+### The Three Properties
+
+    • Consistency (C): Every read receives the most recent write or an error. All nodes reflect the same data state at the same time.
+    • Availability (A): Every request to a non-failing node receives a valid response, though it might not contain the latest write.
+    • Partition Tolerance (P): The system keeps operating even when network breaks prevent some nodes from communicating with others.
